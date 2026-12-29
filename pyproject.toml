@@ -24,6 +24,9 @@ dependencies = [
     "rich",
 ]
 
+[dependency-groups]
+dev = ["pytest>=7"]
+
 [project.urls]
 Homepage = "https://github.com/zhenxiay/StockIntelligence"
 

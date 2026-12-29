@@ -24,7 +24,10 @@ class GetStockData(StockDataStructure):
         """Read daily stock data from Yahoo Finance using yfinance library."""
 
         df_asset = yf.download(self.name,
-                               period = self.load_period)
+                               period = self.load_period,
+                               progress = False)
+        if df_asset.empty:
+            raise ValueError(f"No data returned for {self.name}. Check the ticker and period.")
 
         def convert_multi_index(X, Ticker):
 

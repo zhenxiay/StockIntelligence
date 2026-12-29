@@ -1,5 +1,6 @@
 """Command-line interface for retrieving daily stock data."""
 
+import re
 from numbers import Integral, Real
 
 import pandas as pd
@@ -66,7 +67,7 @@ def print_daily_data(data, ticker, period):
         )
         for i in range(start, end):
             justify = "right" if is_numeric_dtype(data.dtypes.iloc[i]) else "left"
-            table.add_column(Text(headers[i]), justify=justify)
+            table.add_column(Text(headers[i]), justify=justify, overflow="fold")
         for row in rows:
             table.add_row(*(Text(value) for value in row[start:end]))
         console.print(table)
@@ -78,8 +79,16 @@ def daily(
     period: str = typer.Option("5d", "--period", help="Yahoo Finance history period."),
 ):
     """Fetch daily stock data and technical indicators."""
+    if not ticker.strip():
+        typer.echo("Ticker must not be empty.", err=True)
+        raise typer.Exit(code=1)
+    if period not in ("ytd", "max") and not re.fullmatch(r"[1-9]\d*(?:d|wk|mo|y)", period):
+        typer.echo("Invalid period. Use e.g. 5d, 1mo, 1y, ytd or max.", err=True)
+        raise typer.Exit(code=1)
     try:
         data = GetStockData(name=ticker, load_period=period).read_daily_data()
+        if data.empty:
+            raise ValueError(f"No data returned for {ticker}. Check the ticker and period.")
     except Exception as exc:
         typer.echo(f"Could not retrieve daily data: {exc}", err=True)
         raise typer.Exit(code=1) from exc
