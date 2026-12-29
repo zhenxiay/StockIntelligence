@@ -6,7 +6,7 @@ authors = [
 ]
 description = "A short description of your project." # You might want to add a more descriptive text here.
 readme = "README.md" # Assuming you have a README.md file
-requires-python = ">=3.8" # You might want to adjust the Python version
+requires-python = ">=3.8,<3.13"
 dependencies = [
     "pandas",
     "pyarrow",
@@ -20,6 +20,8 @@ dependencies = [
     "ta",
     "lxml",
     "fastapi[standard]",
+    "typer",
+    "rich",
 ]
 
 [project.urls]
@@ -27,6 +29,7 @@ Homepage = "https://github.com/zhenxiay/StockIntelligence"
 
 [project.scripts]
 api = "StockIntelligence.api:run_api"
+stock-intelligence = "StockIntelligence.cli:app"
 
 [build-system]
 requires = ["setuptools>=61.0"]

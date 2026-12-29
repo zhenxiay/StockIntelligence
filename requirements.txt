@@ -9,3 +9,5 @@ google-cloud-bigquery
 lxml
 ta
 fastapi[standard]
+typer
+rich

@@ -49,6 +49,27 @@ source .venv/bin/activate
 uv add https://github.com/zhenxiay/StockIntelligence.git
 ```
 
+### Sync a local checkout with uv
+
+From the cloned repository, run `uv sync`. The checkout pins Python 3.11
+for development because its NumPy 1.x dependency does not support newer Python
+versions. If an existing `.venv` uses another Python version, uv may recreate
+it; back up anything you need from it first.
+
+## 🖥️ Command-line interface
+
+After installation, fetch daily data and technical indicators with:
+
+```bash
+stock-intelligence daily MSFT --period 1mo
+```
+
+The ticker is required; `--period` defaults to `5d`. Run
+`stock-intelligence daily --help` for usage. The command prints a Rich table
+to standard output, formatting numbers to two decimal places and missing values
+as `—` (or `-` for non-UTF-8 output). Wide results are split into multiple
+tables to fit the terminal.
+
 ## 🚀 Example load single stock data
 
 ```python
